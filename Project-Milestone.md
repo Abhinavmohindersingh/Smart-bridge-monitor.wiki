@@ -403,8 +403,8 @@ Legend: █ = Task in progress
 | Accelerometer | LSM6DSL | ±2/±4/±8/±16 g range, 1.6Hz-6.6kHz bandwidth | Vibration measurement |
 | Ultrasonic Sensor | HC-SR04 | 2-400cm range, 15° measurement angle | Sag distance measurement |
 | Servo Motor | MG996R | 10kg/cm torque, 120° rotation | Boom gate control |
-| Power Supply | LiPo Battery | 3.7V, 2000mAh | Mobile node power |
-| Server | Raspberry Pi 4B | 4GB RAM, 32GB SD, Ethernet | Dashboard hosting |
+
+
 
 ### 5.2 Software Specifications
 
