@@ -38,9 +38,12 @@ The system follows a hierarchical architecture depicted in the pyramid below:
 
 **Layer Description:**
 1. **Data Collection Layer**: Sensors (accelerometer and ultrasonic) form the foundation, gathering raw data about bridge conditions.
-2. **Communication Layer**: MQTT protocol and BLE handle transmitting sensor data to the base station.
+2. **Communication Layer**: GATT protocol and BLE handle transmitting sensor data to the base station.
 3. **Processing & Decision Layer**: Data fusion algorithms determine bridge safety status and control the boom gate.
 4. **Data Visualization Layer**: Grafana dashboard presents processed data in an intuitive interface for monitoring and assessment.
+
+**System Operation Scenario:**
+Consider a suspension bridge spanning a river prone to seasonal flooding. During monsoon season, the mobile node (RC car) traverses the bridge, collecting vibration data that shows increased oscillation at the central span. Simultaneously, the ultrasonic sensor detects a decreasing distance between the bridge and the rising water. These raw data points are transmitted via BLE to the base station where the fusion algorithm correlates the increasing vibration with the decreasing sag distance, triggering a "WARNING" status. The system automatically restricts bridge access by partially closing the boom gate while the dashboard displays an amber alert with visualizations of the affected parameters, allowing maintenance teams to respond before critical thresholds are reached.
 
 ---
 
@@ -82,7 +85,7 @@ The system follows a hierarchical architecture depicted in the pyramid below:
 #### Software Implementation
 
 - **ESP32-C3 DevKit (Base Node):**
-  - Receives MQTT packets from mobile node.
+  - Receives BLE packets from mobile node.
   - Fuses sag + vibration data.
   - Applies threshold or ML-based safety evaluation.
   - Decision controls the boom gate handled by servo motor
@@ -148,9 +151,9 @@ The system uses a structured messaging protocol for communication between compon
 │             │ ←───────────────│             │ ←─────────────  │  HC-SR04)   │
 │             │   2. Response   │             │   4. Response   │             │
 └─────────────┘                 └─────────────┘                 └─────────────┘
+      ^
       │                                                               
-      │ 5. MQTT Publish                                               
-      ▼                                                               
+      │ 5. MQTT Publish                                                                                                             
 ┌─────────────┐                 ┌─────────────┐                 ┌─────────────┐
 │             │  6. Process &   │             │   8. Update     │             │
 │ Base Node   │ ─────────────→  │ Safety      │ ─────────────→  │  Dashboard  │
@@ -309,7 +312,7 @@ The dashboard consists of the following panels and visualizations:
 ### 2.2 Data Sources and Integration
 
 * **InfluxDB**: Time-series database storing all sensor readings
-* **MQTT Broker**: Direct connection for real-time data streaming
+* **BLE Star Topology**: Direct connection for real-time data streaming
 * **Alert Manager**: Integration with Grafana's alert management system
 * **MySQL Database**: Historical data storage for long-term analysis
 
@@ -326,7 +329,7 @@ The dashboard consists of the following panels and visualizations:
   - Develop low-power optimization strategies for mobile node
   - Create sensor data pre-processing algorithms
 - **Justification:**  
-  "My focus will be on ensuring the reliable collection of raw sensor data from the bridge. I will concentrate on the intricacies of the Thingy:52, sensor interfacing, and the mobile data gathering aspect, which is critical for providing the foundational data for the system. My experience with embedded systems and sensor calibration makes me well-suited to handle the hardware integration challenges of this project. I'll ensure that all sensors are properly calibrated and that the mobile node can efficiently collect and transmit data while operating within power constraints. Additionally, I'll develop and implement noise reduction techniques to improve data quality before transmission, enhancing the overall system reliability."
+  "My focus will be on ensuring the reliable collection of raw sensor data from the bridge. I will concentrate on the intricacies of the Thingy:52, sensor interfacing, and the mobile data gathering aspect, which is critical for providing the foundational data for the system. Additionally, I'll develop and implement noise reduction techniques to improve data quality before transmission, enhancing the overall system reliability."
 
 ---
 
@@ -340,7 +343,7 @@ The dashboard consists of the following panels and visualizations:
   - Design and implement data fusion algorithms
   - Create system diagnostics and self-monitoring capabilities
 - **Justification:**  
-  "I will take the lead on the central processing unit of our system. My efforts will be directed towards creating reliable data reception, implementing the core decision-making logic for bridge safety, and ensuring the boom gate responds accurately and promptly to the system's assessment. With my background in signal processing and control systems, I can develop robust algorithms that can handle noise, sensor failures, and edge cases while maintaining system reliability. I'll focus on creating a bridge safety evaluation system that minimizes false positives while ensuring critical safety issues are never missed. My implementation will include comprehensive logging and diagnostic capabilities to facilitate troubleshooting and future improvements to the system logic."
+  "I will take the lead on the central processing unit of our system. My efforts will be directed towards creating reliable data reception, implementing the core decision-making logic for bridge safety, and ensuring the boom gate responds accurately and promptly to the system's assessment. My implementation will include comprehensive logging and diagnostic capabilities to facilitate troubleshooting and future improvements to the system logic."
 
 ---
 
@@ -354,7 +357,7 @@ The dashboard consists of the following panels and visualizations:
   - Develop user authentication and access control
   - Create system documentation and user guides
 - **Justification:**  
-  "My primary contribution will be to ensure seamless data flow from the bridge to the end-user. I will focus on robust wireless communication and creating an intuitive, real-time Grafana dashboard that clearly visualizes the bridge's condition and the system's status, making the information accessible and actionable. With my expertise in data visualization and UI/UX design, I'll create a dashboard that presents complex data in an easily understandable format, allowing for quick decision-making by operators. I'll implement responsive design principles to ensure the dashboard is usable on various devices, from desktop monitors to tablets and smartphones. Additionally, I'll develop a comprehensive alerting system that can notify relevant personnel through multiple channels when potential issues are detected."
+  "My primary contribution will be to ensure seamless data flow from the bridge to the end-user. I will focus on robust wireless communication and creating an intuitive, real-time Grafana dashboard that clearly visualizes the bridge's condition and the system's status, making the information accessible and actionable."
 
 ## 4. Gantt Chart: Project Timeline (2 Weeks)
 
@@ -403,7 +406,7 @@ Legend: █ = Task in progress
 | Power Supply | LiPo Battery | 3.7V, 2000mAh | Mobile node power |
 | Server | Raspberry Pi 4B | 4GB RAM, 32GB SD, Ethernet | Dashboard hosting |
 
-### 6.2 Software Specifications
+### 5.2 Software Specifications
 
 | Component | Technology | Version | Purpose |
 |-----------|------------|---------|---------|
@@ -414,30 +417,3 @@ Legend: █ = Task in progress
 | Visualization | Grafana | 9.3.2 | Dashboard and analytics |
 | Data Processing | Python | 3.9 | Data preprocessing and algorithm implementation |
 
-
-## 7. Future Work
-
-1. **Machine Learning Integration**
-   - Predictive maintenance capabilities
-   - Anomaly detection for early warning
-   - Pattern recognition for advanced diagnostics
-
-2. **Expanded Sensor Network**
-   - Additional vibration sensors for comprehensive coverage
-   - Weather station integration for environmental context
-   - Strain gauges for structural load monitoring
-
-3. **Advanced Visualization**
-   - 3D bridge model with real-time sensor overlays
-   - AR/VR interface for immersive monitoring
-   - Mobile application for on-the-go monitoring
-
-4. **System Autonomy**
-   - Self-calibrating sensors
-   - Adaptive sampling rates based on conditions
-   - Autonomous mobile nodes for routine inspections
-
-5. **Integration Capabilities**
-   - API for third-party system integration
-   - Smart city infrastructure connectivity
-   - Emergency services alert system
