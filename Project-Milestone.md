@@ -49,9 +49,7 @@ The project aims to develop an intelligent bridge monitoring system for suspensi
   - Receives MQTT packets from mobile node.
   - Fuses sag + vibration data.
   - Applies threshold or ML-based safety evaluation.
-  - Sends decisions to:
-    - Servo boom gate (via GPIO)
-    - Web dashboard (via HTTP POST)
+  - Decision controls the boom gate handled by servo motor
 
 - **Thingy:52 (Mobile Node):**
   - Collects distance and vibration readings.
@@ -76,6 +74,9 @@ The project aims to develop an intelligent bridge monitoring system for suspensi
     - Vibration intensity
     - Access status
 
+
+Block Diagram for each Node is displayed below:
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Nodesblockdiagram.png)
 ---
 
 ### 1.4 Sensor Integration
@@ -87,16 +88,9 @@ The project aims to develop an intelligent bridge monitoring system for suspensi
 
 ### 1.5 Wireless Network Communication
 
-- **Protocol**: MQTT
+- **Protocol**: Bluetooth Low Energy (BLE) communication using GATT (Generic Attribute Profile) in a server-client architecture
 - **Topology**: Star (base node as central hub)
 - **Message Format**: JSON
 
-```json
-{
-  "sensor_id": "sensor1",
-  "timestamp": "2025-05-14T17:48:00",
-  "vibration_x": 0.3,
-  "vibration_y": 0.2,
-  "vibration_z": 0.4,
-  "sag_distance": 5.2
-}
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Communicationtopology.png)
+
