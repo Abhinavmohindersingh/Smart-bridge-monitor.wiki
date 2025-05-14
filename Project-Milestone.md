@@ -19,8 +19,8 @@ This information is critical as increased sag or water level may indicate struct
 - A **servo-controlled boom gate** restricts or allows access based on safety evaluation.
 - A **web-based dashboard** provides real-time visualization.
 
-![Project Idea](#)  
-*[Diagrams/idea.png]*
+![Project Idea](./Diagrams/Idea.png)
+
 
 ---
 
