@@ -87,18 +87,26 @@ The system follows a hierarchical architecture depicted in the pyramid below:
   - Applies threshold or ML-based safety evaluation.
   - Decision controls the boom gate handled by servo motor
 
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/BaseNode.png)
+
 - **Thingy:52 (Mobile Node):**
   - Collects distance and vibration readings.
   - Formats timestamped data packets.
   - Transmits data when near base node.
 
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/RCModule.png)
+
 - **Ultrasonic Node:**
   - Measures sag every 1s.
   - Advertises via Bluetooth/custom protocol.
 
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/UltrasonicSensorNode.png)
+
 - **Vibration Sensors:**
   - Continuously compute vibration magnitude.
   - Package timestamped data for collection.
+
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/VibrationSensorNode.png)
 
 - **Servo Motor:**
   - Opens/closes boom gate based on commands.
@@ -111,8 +119,6 @@ The system follows a hierarchical architecture depicted in the pyramid below:
     - Access status
 
 
-Block Diagram for each Node is displayed below:
-![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Nodesblockdiagram.png)
 ---
 
 ### 1.5 Sensor Integration
@@ -288,64 +294,25 @@ The Grafana dashboard serves as the primary visual interface for the bridge moni
 The dashboard consists of the following panels and visualizations:
 
 1. **Bridge Status Overview**
-   * Visual indicator showing current bridge safety status (Safe, Warning, Danger)
-   * Boom gate status indicator (Open, Restricted, Closed)
-   * System uptime counter and last data update timestamp
 
 2. **Vibration Monitoring**
-   * Real-time graph showing X, Y, Z axis vibration measurements
-   * Vibration magnitude trend over time (1h, 6h, 24h selectable timeframes)
-   * Heatmap visualization of vibration intensity across monitoring duration
-   * Threshold indicators for warning and danger levels
 
 3. **Sag Distance Monitoring**
-   * Current sag distance gauge with color-coded regions
-   * Trend line showing sag distance changes over time
-   * Correlation panel showing relationship between sag and vibration
-   * Water level indicator (if applicable)
 
 4. **System Health**
-   * Node status indicators (Mobile Node, Base Station, Sensors)
-   * Battery levels for wireless components
-   * Signal strength visualization
-   * Packet loss rate graph
 
 5. **Alert History**
-   * Table showing recent alerts, their severity, and resolution status
-   * Timeline visualization of system status changes
-   * Alert frequency analysis
 
 6. **Data Analytics**
-   * Statistical summary of vibration patterns
-   * Anomaly detection visualization
-   * Daily/weekly trend comparison
+ 
 
-### 2.2 Dashboard Features
-
-* **Responsive Design**: Optimized for desktop and mobile viewing
-* **Real-time Updates**: < 5-second refresh rate for critical metrics
-* **Interactive Elements**: Drill-down capabilities for detailed analysis
-* **Alerting Integration**: Visual and email notifications for critical conditions
-* **Export Capabilities**: Data export in CSV/JSON for offline analysis
-* **User Authentication**: Role-based access control for different user types
-* **Dark/Light Mode**: Visual preference options for different environments
-
-### 2.3 Data Sources and Integration
+### 2.2 Data Sources and Integration
 
 * **InfluxDB**: Time-series database storing all sensor readings
 * **MQTT Broker**: Direct connection for real-time data streaming
 * **Alert Manager**: Integration with Grafana's alert management system
 * **MySQL Database**: Historical data storage for long-term analysis
 
-### 2.4 Dashboard Implementation Plan
-
-1. Basic dashboard setup with InfluxDB data source connection
-2. Implementation of core visualization panels (vibration, sag, status)
-3. Addition of system health monitoring components
-4. Integration of alerting system
-5. Development of advanced analytics panels
-6. User testing and refinement
-7. Documentation and deployment
 
 ## 3. Team Member Roles and Justifications
 
@@ -421,23 +388,10 @@ The dashboard consists of the following panels and visualizations:
 
 Legend: █ = Task in progress
 
-## 5. Risk Management
 
-| Risk ID | Description | Likelihood | Impact | Mitigation Strategy | Owner |
-|---------|-------------|------------|--------|---------------------|-------|
-| R1 | Hardware component failure | Medium | High | Purchase backup components; Build modular system with fault tolerance | Member 1 |
-| R2 | Wireless communication issues | High | High | Implement retry mechanisms; Design fallback communication protocols | Member 3 |
-| R3 | Inaccurate sensor readings | Medium | Critical | Regular calibration; Implement sensor fusion techniques | Member 1 |
-| R4 | Battery life limitations | High | Medium | Implement power-saving modes; Optimize transmission frequency | Member 1 |
-| R5 | Environmental interference | Medium | Medium | Shield sensitive components; Implement signal filtering | Member 2 |
-| R6 | Time constraints | High | Medium | Prioritize core functionality; Create minimal viable product first | All |
-| R7 | Integration challenges | Medium | High | Regular integration tests; Clear interface definitions | Member 2 |
-| R8 | Boom gate malfunction | Low | Critical | Fail-safe design; Manual override option | Member 2 |
-| R9 | Dashboard performance issues | Medium | Low | Optimize queries; Implement data aggregation | Member 3 |
+## 5. Technical Specifications
 
-## 6. Technical Specifications
-
-### 6.1 Hardware Specifications
+### 5.1 Hardware Specifications
 
 | Component | Model | Key Specifications | Purpose |
 |-----------|-------|-------------------|---------|
@@ -459,7 +413,7 @@ Legend: █ = Task in progress
 | Database | InfluxDB | 2.6.0 | Time-series data storage |
 | Visualization | Grafana | 9.3.2 | Dashboard and analytics |
 | Data Processing | Python | 3.9 | Data preprocessing and algorithm implementation |
-| Web Server | Nginx | 1.20.1 | Dashboard hosting |
+
 
 ## 7. Future Work
 
