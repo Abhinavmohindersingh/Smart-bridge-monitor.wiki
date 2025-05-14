@@ -4,23 +4,9 @@
 
 ### 1.1 Project Description
 
-The project aims to develop an intelligent bridge monitoring system for suspension bridges spanning wide gaps, such as those over valleys or rivers. A mobile node, mounted on an RC car and equipped with sensors, collects data on:
+The project aims to develop an intelligent bridge monitoring system for suspension bridges that span wide gaps, such as those over valleys or rivers. A mobile node, mounted on an RC car and equipped with sensors, collects data on bridge vibrations and the distance from the bridge sag to the riverbed or the ground—an important metric, as rising water levels can pose structural risks. An ultrasonic sensor node is mounted at the center-bottom of the bridge, while two vibration sensors are placed at the anchor point . The mobile node employed on the RC car collects data from these sensors and wirelessly transmits it to a base station using the MQTT protocol. At the base station, data fusion of data from the ultrasonic node and vibration takes place, data is processed to assess the safety of the bridge. Based on this assessment, a servo-controlled boom gate either allows or restricts access. A web-based dashboard provides real-time visualisation of the bridge’s condition. Figure below illustrates the project idea in form of the diagram.
 
-- **Bridge vibrations**
-- **Sag distance** from the bridge deck to the riverbed or ground
-
-This information is critical as increased sag or water level may indicate structural risks.
-
-**System Overview:**
-- An **ultrasonic sensor node** is mounted at the center-bottom of the bridge.
-- Two **vibration sensors (accelerometers)** are placed at the anchor points.
-- A **Thingy:52 mobile node** on an RC car collects sensor data and transmits it via **MQTT** to an **ESP32-C3 base station**.
-- The base station performs **data fusion** and **risk assessment**.
-- A **servo-controlled boom gate** restricts or allows access based on safety evaluation.
-- A **web-based dashboard** provides real-time visualization.
-
-![Project Idea](./Diagrams/Idea.png)
-
+![Project Idea](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Idea.png)
 
 ---
 
