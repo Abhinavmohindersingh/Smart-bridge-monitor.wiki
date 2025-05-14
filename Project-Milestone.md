@@ -153,7 +153,7 @@ The system uses a structured messaging protocol for communication between compon
 └─────────────┘                 └─────────────┘                 └─────────────┘
       ^
       │                                                               
-      │ 5. MQTT Publish                                                                                                             
+      │ 5. BLE using GATT                                                                                                             
 ┌─────────────┐                 ┌─────────────┐                 ┌─────────────┐
 │             │  6. Process &   │             │   8. Update     │             │
 │ Base Node   │ ─────────────→  │ Safety      │ ─────────────→  │  Dashboard  │
@@ -336,7 +336,7 @@ The dashboard consists of the following panels and visualizations:
 ### Team Member 2: Base Station & System Logic Lead
 - **Responsibilities:**
   - Program ESP32-C3 base node
-  - Receive and fuse data using MQTT
+  - Receive and fuse data using BLE and GATT.
   - Develop safety evaluation algorithm
   - Control the boom gate via servo motor
   - Implement error handling and system recovery procedures
@@ -349,7 +349,7 @@ The dashboard consists of the following panels and visualizations:
 
 ### Team Member 3: Wireless Communication & Dashboard Developer
 - **Responsibilities:**
-  - Establish MQTT communication
+  - Establish BLE communication
   - Format and transmit JSON packets
   - Design and implement Grafana dashboard
   - Create data visualization components
@@ -367,7 +367,7 @@ The dashboard consists of the following panels and visualizations:
 | T1.2    | Thingy:52 Sensor Integration (LSM6DSL)     | Member 1      | █████████          |                    | T1.1           |
 | T1.3    | Ultrasonic Sensor Integration (HC-SR04)    | Member 1      | █████████          |                    | T1.1           |
 | T1.4    | ESP32 Base Node Setup                      | Member 2      | ██████             |                    | T1.1           |
-| T1.5    | Wireless Communication (MQTT)              | Member 3      | ████████           |                    | T1.1           |
+| T1.5    | Wireless Communication (BLE)              | Member 3      | ████████           |                    | T1.1           |
 | T1.6    | Grafana Server Setup                       | Member 3      | ██████             |                    | T1.1           |
 | T2.1    | Mobile Node JSON Packetization             | Member 1      | ██████             | ██                 | T1.2, T1.3     |
 | T2.2    | Base Node Data Parsing                     | Member 2      | ██████             | ██                 | T1.4, T1.5     |
@@ -412,7 +412,7 @@ Legend: █ = Task in progress
 |-----------|------------|---------|---------|
 | Firmware (Mobile) | Zephyr RTOS | 3.2.0 | Real-time operating system for sensor nodes |
 | Firmware (Base) | ESP-IDF | 4.4.0 | Development framework for ESP32 |
-| Communication | MQTT | 5.0 | Data transmission protocol |
+| Communication | BLE using GATT | 5.0 | Data transmission protocol |
 | Database | InfluxDB | 2.6.0 | Time-series data storage |
 | Visualization | Grafana | 9.3.2 | Dashboard and analytics |
 | Data Processing | Python | 3.9 | Data preprocessing and algorithm implementation |
