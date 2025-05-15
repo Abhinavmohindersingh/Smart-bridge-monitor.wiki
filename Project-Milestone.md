@@ -1,4 +1,4 @@
-# Intelligent Bridge Monitoring System
+# Intelligent Suspension Bridge Monitoring System
 
 ## 1. Project Overview / Scenario
 
