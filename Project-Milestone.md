@@ -98,14 +98,6 @@ Consider a suspension bridge spanning a river prone to seasonal flooding. The DI
   - Formats timestamped data packets.
   - Transmits raw sensor data via BLE to ESP32.
 
-![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/RCModule.png)
-
-- **M5StackCore2 (Processing & Display Unit):**
-  - Receives JSON-formatted data from ESP32.
-  - Applies Kalman filtering for noise reduction.
-  - Implements bridge safety evaluation algorithm.
-  - Displays bridge status and boom gate control signals on integrated screen.
-
 ![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/UltrasonicSensorNode.png)
 
 - **Accelerometer Integration:**
@@ -114,6 +106,15 @@ Consider a suspension bridge spanning a river prone to seasonal flooding. The DI
   - Packages timestamped data for BLE transmission.
 
 ![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/VibrationSensorNode.png)
+
+- **M5StackCore2 (Processing & Display Unit):**
+  - Receives JSON-formatted data from ESP32.
+  - Applies Kalman filtering for noise reduction.
+  - Implements bridge safety evaluation algorithm.
+  - Displays bridge status and boom gate control signals on integrated screen.
+
+![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/RCModule.png)
+
 
 - **Web Dashboard (Grafana):**
   - Receives data through ESP32 gateway
@@ -136,7 +137,7 @@ Consider a suspension bridge spanning a river prone to seasonal flooding. The DI
 ### 1.6 Wireless Network Communication
 
 - **Protocol**: Bluetooth Low Energy (BLE) communication using GATT (Generic Attribute Profile) in a server-client architecture
-- **Topology**: Star (ESP32 as central hub, M5StackCore2 as processing endpoint)
+- **Topology**: Star (ESP32 as  hub, M5StackCore2 as processing endpoint)
 - **Message Format**: JSON (handled by ESP32)
 
 ![BlockDiagram](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Communicationtopology.png)
@@ -157,13 +158,13 @@ The system uses a structured messaging protocol for communication between compon
                                                                       │ Serialization
                                                                       ▼
 ┌─────────────┐                 ┌─────────────┐                 ┌─────────────┐
-│             │  6. Dashboard   │             │ 4. Processed    │             │
+│             │  6. Dashboard   │             │ 5. Processed    │             │
 │  Grafana    │ ←───────────────│    ESP32    │ ─────────────→  │ M5StackCore2│
 │ Dashboard   │    Updates      │   Gateway   │   JSON Data     │ Processing  │
 │             │                 │             │                 │ & Display   │
 └─────────────┘                 └─────────────┘                 └─────────────┘
                                                                       │
-                                                                      │ 5. Kalman
+                                                                      │ 4. Kalman
                                                                       │ Filter &
                                                                       │ Status Display
                                                                       ▼
