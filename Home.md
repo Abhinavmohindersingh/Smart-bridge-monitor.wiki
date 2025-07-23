@@ -1,1 +1,5 @@
-Welcome to the Atlas-Grey wiki!
+# Intelligent Bridge Monitoring System 
+
+The project aims to develop an intelligent bridge monitoring system for suspension bridges that span wide gaps, such as those over valleys or rivers. A DISCO board equipped with sensors collects data on bridge vibrations and the distance from the bridge sag to the riverbed or the ground—an important metric, as rising water levels can pose structural risks. An ultrasonic sensor node is mounted at the center-bottom of the bridge, while accelerometer sensors are integrated with the DISCO board at the anchor point. The DISCO board collects sensor data and wirelessly transmits it to an ESP32 base station using the BLE protocol. The ESP32 performs JSON serialization and forwards data to an M5StackCore2 device, which applies Kalman filtering for data processing and serves as the actuator displaying bridge status warnings and boom gate control signals (open/close). A web-based dashboard provides real-time visualisation of the bridge's condition through the ESP32 gateway. Figure below illustrates the project idea in form of the diagram.
+
+![Project Idea](https://raw.githubusercontent.com/Abhinavmohindersingh/Atlas-Grey/main/Diagrams/Idea.png)
